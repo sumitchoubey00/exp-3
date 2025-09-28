@@ -1,0 +1,141 @@
+/* Base Styles */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Grid Layout */
+.dashboard {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+  grid-template-columns: 220px 1fr;
+  grid-template-rows: 70px 1fr 50px;
+  min-height: 100vh;
+}
+
+/* Header */
+.header {
+  grid-area: header;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  font-size: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Sidebar */
+.sidebar {
+  grid-area: sidebar;
+  padding: 20px;
+  border-right: 1px solid var(--border);
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  margin: 15px 0;
+}
+
+.sidebar a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: bold;
+}
+
+/* Main Content */
+.main {
+  grid-area: main;
+  padding: 20px;
+}
+
+.placeholder {
+  margin-top: 20px;
+  padding: 40px;
+  border: 2px dashed var(--border);
+  text-align: center;
+  border-radius: 6px;
+}
+
+/* Footer */
+.footer {
+  grid-area: footer;
+  text-align: center;
+  padding: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+
+/* Buttons */
+button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Theme Variables */
+body.light {
+  --bg: #f9f9f9;
+  --text: #222;
+  --border: #ccc;
+  --header-bg: #ffffff;
+  --sidebar-bg: #ffffff;
+  --btn-bg: #007BFF;
+  --btn-text: #fff;
+}
+
+body.dark {
+  --bg: #1e1e1e;
+  --text: #f1f1f1;
+  --border: #444;
+  --header-bg: #2c2c2c;
+  --sidebar-bg: #2c2c2c;
+  --btn-bg: #ffa500;
+  --btn-text: #000;
+}
+
+/* Applying theme variables */
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.header {
+  background: var(--header-bg);
+}
+
+.sidebar {
+  background: var(--sidebar-bg);
+}
+
+button {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .dashboard {
+    grid-template-areas:
+      "header"
+      "main"
+      "sidebar"
+      "footer";
+    grid-template-columns: 1fr;
+    grid-template-rows: 70px 1fr auto 50px;
+  }
+
+  .sidebar {
+    border-right: none;
+    border-top: 1px solid var(--border);
+  }
+}
